@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en" class="overflow-x-hidden scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lighthouse Therapist LLC | Live Virtual Anger Management (CAMS-I) &amp; Therapy Referral — Oklahoma</title>
+    <meta name="description" content="Live, interactive, court-accepted CAMS-I anger management classes and virtual counseling in Oklahoma. Serving Tulsa, Oklahoma City, Norman, Broken Arrow, Sapulpa, Pawnee, Cleveland, and all of Oklahoma.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Lora (Warm Serif) & Inter (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Configuration for Seaside Brand Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#FAF7F2',        // Sandy cream background
+                        driftwood: '#EDE6DB',   // Driftwood beige accents
+                        ocean: '#2C5E6B',       // Coastal slate teal primary
+                        navy: '#1D353D',        // Deep navy-teal
+                        seafoam: '#6B9080',     // Seafoam sage secondary
+                        'seafoam-light': '#E9F0ED',
+                        coral: '#D97757',       // Sunlit coral CTA
+                        'coral-hover': '#C16344',
+                        ink: '#24343A',         // Readable dark slate text
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #FAF7F2;
+        }
+        /* Smooth tab transitions */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Modal reveal */
+        #bookingModal.show {
+            display: flex;
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        /* Prevent long words/URLs from forcing horizontal scroll */
+        .break-anywhere {
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body class="bg-sand text-ink font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- =================================================================== -->
+    <!-- PERSISTENT HEADER & TAB NAVIGATION                                  -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-sand/95 backdrop-blur-md border-b border-driftwood shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:py-0 md:min-h-[84px] gap-3">
+
+                <!-- Brand Logo & Name -->
+                <button type="button" onclick="switchTab('anger-management')" class="flex items-center gap-3 text-left group focus:outline-none min-w-0">
+                    <div id="headerLogoContainer" class="w-12 h-12 rounded-2xl bg-navy flex items-center justify-center shadow-sm group-hover:bg-ocean transition-colors flex-shrink-0 overflow-hidden border border-driftwood">
+                        <!-- Built-in Inline SVG Lighthouse Emblem (Always Visible) -->
+                        <svg id="headerLogoSvg" class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Warm Light Beams -->
+                            <path d="M23 11L36 6V16L23 11Z" fill="#F2C879" opacity="0.85"/>
+                            <path d="M17 11L4 6V16L17 11Z" fill="#F2C879" opacity="0.35"/>
+                            <!-- Lantern Room -->
+                            <path d="M16 9L20 5L24 9H16Z" fill="#FAF7F2"/>
+                            <rect x="17" y="9" width="6" height="4.5" rx="0.5" fill="#F2C879"/>
+                            <!-- Tower -->
+                            <path d="M15.5 13.5H24.5L26.5 31H13.5L15.5 13.5Z" fill="#FAF7F2" stroke="#1D353D" stroke-width="1.2"/>
+                            <path d="M14.8 19.5H25.2" stroke="#D97757" stroke-width="2.2"/>
+                            <path d="M14 25.5H26" stroke="#2C5E6B" stroke-width="2.2"/>
+                            <!-- Ocean Waves -->
+                            <path d="M5 33.5C8.5 31.2 12 31.2 15.5 33.5C19 35.8 22.5 35.8 26 33.5C29.5 31.2 32.5 31.2 35 33" stroke="#6B9080" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                        <img id="headerLogoPreview" src="[https://lh3.googleusercontent.com/d/1MReF0UD31THCQQ6HDbfo-DeLPNv1KaM2](https://lh3.googleusercontent.com/d/1MReF0UD31THCQQ6HDb" alt="Lighthouse Therapist LLC Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0">
+                        <span class="font-serif text-lg sm:text-xl lg:text-2xl font-semibold text-navy tracking-tight block leading-tight truncate">
+                            Lighthouse Therapist LLC
+                        </span>
+                        <span class="text-[11px] sm:text-xs text-ocean font-medium tracking-wider uppercase block truncate">
+                            Malcolm J. White • 100% Virtual Sessions Only
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Switchable Navigation Tabs -->
+                <nav aria-label="Main Navigation" class="flex items-center bg-driftwood/80 p-1.5 rounded-2xl w-full md:w-auto flex-shrink-0">
+                    <button
+                        type="button"
+                        id="tab-btn-anger"
+                        onclick="switchTab('anger-management')"
+                        class="flex-1 md:flex-none px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-ocean text-sand shadow-sm whitespace-nowrap"
+                        aria-selected="true"
+                    >
+                        <i data-lucide="calendar-check" class="w-4 h-4 flex-shrink-0"></i>
+                        <span>Anger Management (CAMS-I)</span>
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-btn-therapy"
+                        onclick="switchTab('therapy')"
+                        class="flex-1 md:flex-none px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-navy hover:bg-sand/70 whitespace-nowrap"
+                        aria-selected="false"
+                    >
+                        <i data-lucide="heart-handshake" class="w-4 h-4 flex-shrink-0"></i>
+                        <span>Therapy &amp; Counseling</span>
+                    </button>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT                                                        -->
+    <!-- =================================================================== -->
+    <main class="flex-grow w-full">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: ANGER MANAGEMENT CLASSES (CAMS-I)                        -->
+        <!-- =============================================================== -->
+        <section id="panel-anger-management" class="tab-panel active w-full">
+
+            <!-- Directional Banner for Visitors Seeking Therapy -->
+            <div class="w-full bg-amber-50/90 border-b border-amber-200/80">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs sm:text-sm text-navy">
+                        <div class="flex items-start sm:items-center gap-2.5">
+                            <i data-lucide="info" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5 sm:mt-0"></i>
+                            <p class="leading-relaxed">
+                                Looking for <strong>individual therapy or counseling</strong>? This page is for <strong>Anger Management (CAMS-I)</strong> classes under Lighthouse Therapist LLC. Click <strong>Therapy &amp; Counseling</strong> at the top right (or
+                                <button
+                                    type="button"
+                                    onclick="switchTab('therapy')"
+                                    class="font-semibold text-ocean hover:text-coral underline decoration-ocean/50 underline-offset-2 transition-colors focus:outline-none focus:ring-2 focus:ring-ocean/30 rounded"
+                                >click here</button>) to switch to clinical therapy services under Improving Lives Counseling Services Inc.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="switchTab('therapy')"
+                            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-ocean hover:bg-navy text-sand text-xs font-semibold shadow-sm transition-colors whitespace-nowrap self-start sm:self-auto flex-shrink-0"
+                        >
+                            <span>Go to Therapy</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Banner (Standalone Lighthouse Therapist LLC — NO Improving Lives text) -->
+            <div class="relative overflow-hidden bg-gradient-to-b from-seafoam-light via-sand to-sand pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-driftwood">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+                        <!-- Left: Headline & Primary CTA -->
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean/10 border border-ocean/20 text-ocean text-xs sm:text-sm font-semibold">
+                                    <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                                    <span>CAMS-I Certified • 100% Virtual / Telehealth Only</span>
+                                </div>
+                                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-coral/15 border border-coral/30 text-navy text-xs sm:text-sm font-semibold">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-coral"></i>
+                                    <span>Evening &amp; Saturday Openings Available</span>
+                                </div>
+                            </div>
+
+                            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-navy leading-[1.15] tracking-tight">
+                                Virtual Anger Management Classes
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-ink/85 leading-relaxed max-w-2xl">
+                                Practical, structured, and respectful <strong class="text-navy">live online</strong> educational courses led by <strong class="text-navy">Malcolm J. White</strong> under <strong class="text-navy">Lighthouse Therapist LLC</strong>. Designed for <strong class="text-ocean">court-ordered, DHS-ordered,</strong> and <strong class="text-ocean">self-referred</strong> participants—with <strong class="text-navy">Monday–Saturday evening &amp; Saturday openings</strong> so classes do not interfere with work or life schedules.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-1">
+                                <button
+                                    type="button"
+                                    onclick="openBookingModal('Book an Anger Management Class')"
+                                    class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-coral hover:bg-coral-hover text-white font-semibold shadow-md hover:shadow-lg transition-all text-base"
+                                >
+                                    <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                                    <span>Book a Class</span>
+                                </button>
+                                <a
+                                    href="#pay-my-bill"
+                                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-ocean hover:bg-navy text-sand font-semibold shadow-sm transition-all text-base"
+                                >
+                                    <i data-lucide="credit-card" class="w-4 h-4"></i>
+                                    <span>Pay My Bill</span>
+                                </a>
+                                <a
+                                    href="#course-pricing"
+                                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-driftwood/60 text-navy border border-driftwood font-semibold transition-all text-base shadow-sm"
+                                >
+                                    <span>View Courses &amp; Pricing</span>
+                                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                                </a>
+                                <a
+                                    href="#caseworkers-section"
+                                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-driftwood/60 text-navy border border-driftwood font-semibold transition-all text-base shadow-sm"
+                                >
+                                    <i data-lucide="briefcase" class="w-4 h-4 text-ocean flex-shrink-0"></i>
+                                    <span>Case Workers, POs, and Attorneys</span>
+                                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+
+                            <!-- HIPAA-Compliant Google Meet Trust Badge -->
+                            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-seafoam-light/90 border border-seafoam/35 text-navy text-xs sm:text-sm font-medium shadow-sm">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-ocean flex-shrink-0"></i>
+                                <span>Private, HIPAA-Compliant Video Sessions <strong class="text-ocean">(Google Meet + Signed BAA)</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Standalone Lighthouse Therapist LLC Logo Card + Instant Local Upload Preview -->
+                        <div class="lg:col-span-5 w-full">
+                            <div class="bg-white rounded-3xl border border-driftwood shadow-lg overflow-hidden">
+                                <!-- Fixed aspect-ratio container so images never distort -->
+                                <div class="relative w-full aspect-[16/10] bg-gradient-to-b from-[#2A4C5E] via-[#4C6E7C] to-[#23434E] flex items-center justify-center overflow-hidden">
+                                    <!-- Default Built-in Inline SVG Seaside Lighthouse Scene -->
+                                    <svg id="heroLogoSvg" class="w-full h-full" viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lighthouse Therapist LLC standalone emblem">
+                                        <defs>
+                                            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#1D353D"/>
+                                                <stop offset="55%" stop-color="#5B7E8C"/>
+                                                <stop offset="100%" stop-color="#C8B9A6"/>
+                                            </linearGradient>
+                                            <linearGradient id="beamGrad" x1="320" y1="120" x2="640" y2="120" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#FCE3A3" stop-opacity="0.75"/>
+                                                <stop offset="100%" stop-color="#FCE3A3" stop-opacity="0.0"/>
+                                            </linearGradient>
+                                            <linearGradient id="seaGrad" x1="0" y1="260" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#2C5E6B"/>
+                                                <stop offset="100%" stop-color="#1D353D"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Sky & Horizon -->
+                                        <rect width="640" height="270" fill="url(#skyGrad)"/>
+                                        <!-- Lighthouse Light Beam -->
+                                        <polygon points="320,122 640,58 640,185" fill="url(#beamGrad)"/>
+                                        <!-- Soft Halo Behind Lantern -->
+                                        <circle cx="320" cy="122" r="56" stroke="#FAF7F2" stroke-opacity="0.45" stroke-width="2"/>
+                                        <!-- Coastal Cliff -->
+                                        <path d="M0 205C70 195 140 230 220 270H0V205Z" fill="#2A3F3A" opacity="0.75"/>
+                                        <!-- Ocean -->
+                                        <rect y="265" width="640" height="135" fill="url(#seaGrad)"/>
+                                        <!-- Water Shimmer -->
+                                        <path d="M360 285H590M390 305H610M410 328H560" stroke="#FAF7F2" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+                                        <!-- Rocky Base -->
+                                        <path d="M250 270L275 245H365L395 270H250Z" fill="#1D353D"/>
+                                        <!-- Lighthouse Tower -->
+                                        <path d="M292 145H348L360 247H280L292 145Z" fill="#FAF7F2" stroke="#1D353D" stroke-width="3"/>
+                                        <!-- Tower Stripes -->
+                                        <path d="M289 178H351" stroke="#D97757" stroke-width="9"/>
+                                        <path d="M284 214H356" stroke="#2C5E6B" stroke-width="9"/>
+                                        <!-- Door -->
+                                        <path d="M311 247V229C311 224 329 224 329 229V247H311Z" fill="#1D353D"/>
+                                        <!-- Lantern Gallery & Roof -->
+                                        <rect x="285" y="138" width="70" height="8" rx="2" fill="#1D353D"/>
+                                        <rect x="299" y="108" width="42" height="30" fill="#FCE3A3" stroke="#1D353D" stroke-width="3"/>
+                                        <path d="M292 108L320 82L348 108H292Z" fill="#1D353D"/>
+                                        <!-- Brand Text (Standalone LLC Only) -->
+                                        <text x="320" y="325" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="30" font-weight="700" letter-spacing="3">LIGHTHOUSE</text>
+                                        <text x="320" y="357" text-anchor="middle" fill="#EDE6DB" font-family="Inter, sans-serif" font-size="22" font-weight="500" letter-spacing="3">THERAPIST <tspan fill="#D97757" font-weight="700">LLC</tspan></text>
+                                    <!-- Live Hosting Hook: Replace [https://lh3.googleusercontent.com/d/1MReF0UD31THCQQ6HDbfo-DeLPNv1KaM2](https://lh3.googleusercontent.com/d/1MReF0UD31THCQQ6HDb with your direct hosted logo URL -->
+                                    <img
+                                        id="heroLogoImg"
+                                        src="[https://lh3.googleusercontent.com/d/1MReF0UD31THCQQ6HDbfo-DeLPNv1KaM2](https://lh3.googleusercontent.com/d/1MReF0UD31THCQQ6HDb"
+                                        alt="Lighthouse Therapist LLC Logo"
+                                        class="w-full h-full object-contain bg-[#1D353D]"
+                                        onload="this.classList.remove('hidden'); document.getElementById('heroLogoSvg').classList.add('hidden');"
+                                        onerror="this.classList.add('hidden'); document.getElementById('heroLogoSvg').classList.remove('hidden');"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policy Callout: Signed ROI & Completion Certificate Policy -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12">
+                <div class="bg-seafoam-light rounded-3xl p-6 sm:p-8 border border-seafoam/40 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-ocean text-sand flex items-center justify-center flex-shrink-0 shadow-sm">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-navy leading-tight">
+                            Signed ROI &amp; Certificate Policy
+                        </h2>
+                        <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                            A <strong>signed Release of Information (ROI)</strong> is required for all options before any enrollment, progress, or completion records are shared with courts, DHS, attorneys, or probation. <strong>Certificates of Completion are issued ONLY after all required classes are completed in full.</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Offerings & Pricing Grid (2x2 on Desktop, 1 Column on Mobile) -->
+            <div id="course-pricing" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-seafoam">100% Virtual • CAMS-I Curriculum</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy mt-2">
+                        Course Offerings &amp; Pricing
+                    </h2>
+                    <div class="mt-3 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-seafoam-light border border-seafoam/30 text-navy text-xs sm:text-sm font-semibold shadow-sm">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-coral flex-shrink-0"></i>
+                        <span>Live, interactive CAMS-I classes (NOT a self-paced video course)—accepted for DHS, court, and probation requirements.</span>
+                    </div>
+                    <p class="mt-2 inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm text-ocean font-medium">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-seafoam flex-shrink-0"></i>
+                        <span>Private, HIPAA-Compliant Video Sessions (Google Meet + Signed BAA)</span>
+                    </p>
+                    <p class="text-sm sm:text-base text-ink/80 mt-3">
+                        All weekly programs offer a <strong>10% discount on session fees when paid upfront</strong> to help you save and stay committed.
+                    </p>
+                </div>
+
+                <!-- Standalone $70 Admin & Materials Fee Callout Card -->
+                <div class="mb-8 bg-white rounded-3xl border-2 border-ocean/25 shadow-sm p-5 sm:p-6 lg:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-coral/15 text-navy text-[11px] font-semibold uppercase tracking-wider">Required at Enrollment</span>
+                                <span class="text-xs font-medium text-ocean">One-time fee • Included in all totals below</span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-navy">
+                                Admin &amp; Materials Fee — <span class="text-coral">$70</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-ink/80 leading-relaxed max-w-2xl">
+                                Covers <strong>intake setup, Release of Information (ROI) verification, enrollment confirmation letter,</strong> and all <strong>CAMS-I course materials</strong>. Paid once at enrollment for all weekly programs (and already included in the 1-Day Intensive total).
+                            </p>
+                            <p class="text-xs sm:text-sm font-semibold text-ocean">
+                                Required separately for Pay-As-You-Go enrollments; included in upfront packages.
+                            </p>
+                            <p class="text-xs text-ink/80 bg-amber-50/90 border border-amber-200/80 rounded-xl px-3 py-2 flex items-start gap-2 max-w-2xl">
+                                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Policy:</strong> Payment is required before intake is completed, ROIs are signed and sent, or an admission/enrollment letter is issued.</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a
+                            href="#pay-my-bill"
+                            class="inline-flex items-center justify-center gap-2 w-full lg:w-auto px-6 py-3 rounded-2xl bg-ocean hover:bg-navy text-sand font-semibold text-sm shadow-sm transition-colors whitespace-nowrap"
+                        >
+                            <span>Pay Admin Fee ($70)</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+
+                    <!-- CARD 1: 8-Week Standard Course (1-on-1 Virtual) -->
+                    <div class="bg-white rounded-3xl border-2 border-coral shadow-md p-6 sm:p-8 flex flex-col h-full">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="user" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-coral text-white text-xs font-semibold whitespace-nowrap">
+                                Most Popular • 1-on-1
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-semibold text-navy">8-Week Standard Course</h3>
+                        <p class="text-sm font-medium text-ocean mt-1">1-on-1 Virtual Individual Format</p>
+
+                        <!-- Pricing Box -->
+                        <div class="my-5 space-y-3 bg-sand rounded-2xl p-4 border border-driftwood">
+                            <div class="flex justify-between items-baseline gap-2 pb-2.5 border-b border-driftwood">
+                                <div class="text-sm text-ink/85">
+                                    <span class="font-medium block">Pay-As-You-Go</span>
+                                    <span class="text-xs text-ink/60">$70 admin + $80/session (×8)</span>
+                                    <span class="text-[11px] text-amber-800 font-medium block mt-1">Payment is required before each session, or the session will be canceled.</span>
+                                </div>
+                                <span class="text-xl font-bold text-navy whitespace-nowrap">$710 <span class="text-xs font-normal text-ink/60">total</span></span>
+                            </div>
+                            <div class="flex justify-between items-baseline gap-2">
+                                <div class="text-sm">
+                                    <span class="font-semibold text-ocean block">Paid Upfront (10% Off)</span>
+                                    <span class="text-xs text-coral font-medium">Saves $64 • $72/session + $70 admin</span>
+                                </div>
+                                <span class="text-2xl font-bold text-navy whitespace-nowrap">$646 <span class="text-xs font-normal text-ink/60">total</span></span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-ink/85 flex-grow mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Format:</strong> 100% Live Virtual (1-on-1 with Malcolm J. White)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                                <span>Flexible scheduling around work or family commitments</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Signed ROI Required</strong> before sharing records with court, DHS, or attorneys</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Certificate Policy:</strong> Issued only after all 8 classes are completed</span>
+                            </li>
+                        </ul>
+
+                        <button
+                            type="button"
+                            onclick="openBookingModal('8-Week Standard Course (1-on-1 Virtual)')"
+                            class="mt-auto w-full py-3.5 rounded-2xl bg-coral hover:bg-coral-hover text-white font-semibold transition-colors text-sm shadow-sm"
+                        >
+                            Book 8-Week 1-on-1
+                        </button>
+                    </div>
+
+                    <!-- CARD 2: 8-Week Virtual Group (Standard Course) -->
+                    <div class="bg-white rounded-3xl border border-driftwood shadow-sm hover:shadow-md transition-shadow p-6 sm:p-8 flex flex-col h-full">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-seafoam-light text-ocean flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-ocean/10 text-ocean text-xs font-semibold whitespace-nowrap">
+                                Lowest Rate • Group
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-semibold text-navy">8-Week Virtual Group</h3>
+                        <p class="text-sm font-medium text-ocean mt-1">Standard Course • Live Group Format</p>
+
+                        <!-- Pricing Box -->
+                        <div class="my-5 space-y-3 bg-sand rounded-2xl p-4 border border-driftwood">
+                            <div class="flex justify-between items-baseline gap-2 pb-2.5 border-b border-driftwood">
+                                <div class="text-sm text-ink/85">
+                                    <span class="font-medium block">Pay-As-You-Go</span>
+                                    <span class="text-xs text-ink/60">$70 admin + $40/session (×8)</span>
+                                    <span class="text-[11px] text-amber-800 font-medium block mt-1">Payment is required before each session, or the session will be canceled.</span>
+                                </div>
+                                <span class="text-xl font-bold text-navy whitespace-nowrap">$390 <span class="text-xs font-normal text-ink/60">total</span></span>
+                            </div>
+                            <div class="flex justify-between items-baseline gap-2">
+                                <div class="text-sm">
+                                    <span class="font-semibold text-ocean block">Paid Upfront (10% Off)</span>
+                                    <span class="text-xs text-coral font-medium">Saves $32 • $36/session + $70 admin</span>
+                                </div>
+                                <span class="text-2xl font-bold text-navy whitespace-nowrap">$358 <span class="text-xs font-normal text-ink/60">total</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Minimum 4 Participants Disclaimer Badge -->
+                        <div class="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                            <span>
+                                <strong>Minimum 4 participants required to begin</strong> — no guaranteed start date until enough participants enroll.
+                            </span>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-ink/85 flex-grow mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-seafoam flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Format:</strong> 100% Live Virtual Group (Online)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-seafoam flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Signed ROI Required</strong> before sharing records with court, DHS, or attorneys</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-seafoam flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Certificate Policy:</strong> Issued only after all 8 classes are completed</span>
+                            </li>
+                        </ul>
+
+                        <button
+                            type="button"
+                            onclick="openBookingModal('8-Week Virtual Group Waitlist')"
+                            class="mt-auto w-full py-3.5 rounded-2xl bg-ocean hover:bg-navy text-sand font-semibold transition-colors text-sm"
+                        >
+                            Join Group Waitlist
+                        </button>
+                    </div>
+
+                    <!-- CARD 3: 12-Week Extended Course (1-on-1 Virtual) -->
+                    <div class="bg-white rounded-3xl border border-driftwood shadow-sm hover:shadow-md transition-shadow p-6 sm:p-8 flex flex-col h-full">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-seafoam-light text-ocean flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="calendar-days" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-seafoam/20 text-navy text-xs font-semibold whitespace-nowrap">
+                                Extended • 1-on-1
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-semibold text-navy">12-Week Extended Course</h3>
+                        <p class="text-sm font-medium text-ocean mt-1">1-on-1 Virtual Individual Format</p>
+
+                        <!-- Pricing Box -->
+                        <div class="my-5 space-y-3 bg-sand rounded-2xl p-4 border border-driftwood">
+                            <div class="flex justify-between items-baseline gap-2 pb-2.5 border-b border-driftwood">
+                                <div class="text-sm text-ink/85">
+                                    <span class="font-medium block">Pay-As-You-Go</span>
+                                    <span class="text-xs text-ink/60">$70 admin + $65/session (×12)</span>
+                                    <span class="text-[11px] text-amber-800 font-medium block mt-1">Payment is required before each session, or the session will be canceled.</span>
+                                </div>
+                                <span class="text-xl font-bold text-navy whitespace-nowrap">$850 <span class="text-xs font-normal text-ink/60">total</span></span>
+                            </div>
+                            <div class="flex justify-between items-baseline gap-2">
+                                <div class="text-sm">
+                                    <span class="font-semibold text-ocean block">Paid Upfront (10% Off)</span>
+                                    <span class="text-xs text-coral font-medium">Saves $78 • $58.50/session + $70 admin</span>
+                                </div>
+                                <span class="text-2xl font-bold text-navy whitespace-nowrap">$772 <span class="text-xs font-normal text-ink/60">total</span></span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-ink/85 flex-grow mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-seafoam flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Format:</strong> 100% Live Virtual (1-on-1 with Malcolm J. White)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-seafoam flex-shrink-0 mt-0.5"></i>
+                                <span>Meets extended court or DHS requirements at a lower per-session rate</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-seafoam flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Signed ROI Required</strong> before sharing records with court, DHS, or attorneys</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-seafoam flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Certificate Policy:</strong> Issued only after all 12 classes are completed</span>
+                            </li>
+                        </ul>
+
+                        <button
+                            type="button"
+                            onclick="openBookingModal('12-Week Extended Course (1-on-1 Virtual)')"
+                            class="mt-auto w-full py-3.5 rounded-2xl bg-ocean hover:bg-navy text-sand font-semibold transition-colors text-sm"
+                        >
+                            Book 12-Week 1-on-1
+                        </button>
+                    </div>
+
+                    <!-- CARD 4: 1-Day Intensive (Expedited Rush Fee) -->
+                    <div class="bg-white rounded-3xl border border-driftwood shadow-sm hover:shadow-md transition-shadow p-6 sm:p-8 flex flex-col h-full">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-navy text-sand text-xs font-semibold whitespace-nowrap">
+                                Expedited • Rush Fee
+                            </span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl font-semibold text-navy">1-Day Intensive (8 Hours)</h3>
+                        <p class="text-sm font-medium text-ocean mt-1">Expedited / Rush Completion (1-on-1)</p>
+
+                        <!-- Pricing Box -->
+                        <div class="my-5 space-y-2 bg-sand rounded-2xl p-4 border border-driftwood">
+                            <div class="flex justify-between items-baseline gap-2">
+                                <div class="text-sm">
+                                    <span class="font-semibold text-navy block">Paid Upfront Only</span>
+                                    <span class="text-xs text-ink/60">Includes $70 admin &amp; materials fee</span>
+                                </div>
+                                <span class="text-2xl font-bold text-navy whitespace-nowrap">$795 <span class="text-xs font-normal text-ink/60">total</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Rush Policy Disclaimer -->
+                        <div class="mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                            <span>
+                                <strong>Non-refundable deposit required at booking.</strong> Requires at least <strong>72-hour reschedule notice</strong>. Limited dates available so weekday therapy is not disrupted.
+                            </span>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-ink/85 flex-grow mb-7">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Format:</strong> 100% Live Virtual Full-Day Workshop (1-on-1)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Signed ROI Required</strong> before sharing records with court, DHS, or attorneys</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                                <span><strong>Certificate Policy:</strong> Issued only after the full 8-hour workshop is completed</span>
+                            </li>
+                        </ul>
+
+                        <button
+                            type="button"
+                            onclick="openBookingModal('1-Day Intensive (Expedited Rush Completion)')"
+                            class="mt-auto w-full py-3.5 rounded-2xl bg-navy hover:bg-ocean text-sand font-semibold transition-colors text-sm"
+                        >
+                            Request 1-Day Intensive
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Pay My Bill — Secure Payments (Lighthouse Therapist LLC) -->
+            <div id="pay-my-bill" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-24">
+                <div class="bg-white rounded-3xl border border-driftwood shadow-sm p-6 sm:p-8 lg:p-10 space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-driftwood pb-5">
+                        <div class="space-y-2 max-w-3xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-seafoam-light text-ocean text-xs font-semibold">
+                                <i data-lucide="credit-card" class="w-3.5 h-3.5 text-coral"></i>
+                                <span>Secure Online Payments</span>
+                            </div>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy">
+                                Pay My Bill — Secure Payments (Lighthouse Therapist LLC)
+                            </h2>
+                            <p class="text-xs sm:text-sm font-semibold text-ocean">
+                                Live, interactive CAMS-I classes (NOT a self-paced video course)—accepted for DHS, court, and probation requirements.
+                            </p>
+                            <p class="text-sm text-ink/85 leading-relaxed">
+                                Payments made here are strictly for <strong>Lighthouse Therapist LLC</strong> educational anger management classes (CAMS-I) and <strong>NOT</strong> for clinical therapy services at <strong>Improving Lives Counseling Services Inc.</strong>
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-sand border border-driftwood text-xs text-navy max-w-sm">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-coral flex-shrink-0 mt-0.5"></i>
+                            <span><strong>Official Certificates of Completion</strong> are issued only after all required sessions are completed and paid in full.</span>
+                        </div>
+                    </div>
+
+                    <!-- Accepted Payment Methods Strip (Stripe + Affirm/Klarna on eligible packages) -->
+                    <div class="rounded-2xl bg-sand/80 border border-driftwood p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-ocean flex items-center gap-1.5">
+                                <i data-lucide="lock" class="w-3.5 h-3.5 text-coral"></i>
+                                Accepted Payment Methods
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-driftwood text-[11px] font-semibold text-navy">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-ocean"></i>
+                                Secure checkout powered by Stripe
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-driftwood text-xs font-medium text-navy shadow-sm">
+                                <i data-lucide="credit-card" class="w-3.5 h-3.5 text-ocean"></i>
+                                Credit &amp; Debit Cards
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-driftwood text-xs font-medium text-navy shadow-sm">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5 text-ocean"></i>
+                                Apple Pay &amp; Google Pay
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-driftwood text-xs font-medium text-navy shadow-sm">
+                                <i data-lucide="landmark" class="w-3.5 h-3.5 text-ocean"></i>
+                                ACH Bank Transfer <span class="text-[11px] text-ink/60">(low fee)</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/10 border border-coral/30 text-xs font-semibold text-navy shadow-sm">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-coral"></i>
+                                Affirm &amp; Klarna
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-ink/70 leading-relaxed">
+                            <strong class="text-navy">Affirm &amp; Klarna:</strong> Available on eligible full-package &amp; 1-Day Intensive payments. Admin fee &amp; weekly Pay-As-You-Go sessions use Card, ACH, or Digital Wallet.
+                        </p>
+                    </div>
+
+                    <!-- Streamlined 3-Card Payment Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+
+                        <!-- CARD 1: Admin & Materials Fee ($70) -->
+                        <!-- TODO: Replace href below with your live Stripe payment link -->
+                        <div class="group h-full p-5 sm:p-6 rounded-2xl bg-sand hover:bg-seafoam-light border border-driftwood hover:border-ocean transition-all flex flex-col justify-between gap-4 shadow-sm hover:shadow-md">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-coral">Required at Enrollment</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white border border-driftwood text-[10px] font-semibold text-ink/75 whitespace-nowrap">Card / ACH / Wallet</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-semibold text-navy mt-1.5">Admin &amp; Materials Fee</h3>
+                                <p class="text-xs text-ink/80 mt-1.5 leading-relaxed">
+                                    One-time fee covering intake setup, ROI verification, enrollment letters, and CAMS-I curriculum materials.
+                                </p>
+                                <p class="text-xs font-semibold text-ocean mt-2 leading-snug">
+                                    Required separately for Pay-As-You-Go enrollments; included in upfront packages.
+                                </p>
+                                <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200/80 rounded-xl px-2.5 py-2 mt-2.5 leading-snug flex items-start gap-1.5">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                                    <span>Payment is required before intake is completed, ROIs are signed and sent, or an admission/enrollment letter is issued.</span>
+                                </p>
+                            </div>
+                            <div class="mt-auto pt-3 border-t border-driftwood/80 flex items-center justify-between gap-2">
+                                <span class="text-2xl font-bold text-navy">$70</span>
+                                <a
+                                    href="#pay-admin-fee"
+                                    onclick="return handlePaymentClick(event, 'Admin & Materials Fee ($70)', '#pay-admin-fee')"
+                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-ocean hover:bg-navy text-sand text-xs font-semibold transition-colors whitespace-nowrap shadow-sm"
+                                >
+                                    <span>Pay $70</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2: Pay-As-You-Go (Single Session) -->
+                        <!-- TODO: Replace href below with your live Stripe single-session payment link -->
+                        <div class="group h-full p-5 sm:p-6 rounded-2xl bg-seafoam-light/60 hover:bg-seafoam-light border-2 border-ocean/40 hover:border-ocean transition-all flex flex-col justify-between gap-4 shadow-sm hover:shadow-md">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-ocean">Flexible • Weekly</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white border border-ocean/25 text-[10px] font-semibold text-ocean whitespace-nowrap">Card / ACH / Wallet</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-semibold text-navy mt-1.5">Pay-As-You-Go</h3>
+                                <p class="text-xs text-ink/80 mt-1 leading-relaxed">
+                                    Pay weekly as you attend. Standard per-session rate (10% discount applies to upfront full-course payments only).
+                                </p>
+                                <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200/80 rounded-xl px-2.5 py-2 mt-2.5 leading-snug flex items-start gap-1.5">
+                                    <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-600 flex-shrink-0 mt-0.5"></i>
+                                    <span><strong>Required before class:</strong> Payment is required prior to each session; otherwise, the session will be canceled.</span>
+                                </p>
+                                <!-- Session # or Date input for client & facilitator records -->
+                                <div class="mt-3.5">
+                                    <label for="paygSessionInput" class="block text-[11px] font-semibold uppercase tracking-wider text-ocean mb-1">
+                                        Program / Session # or Date
+                                    </label>
+                                    <input
+                                        id="paygSessionInput"
+                                        type="text"
+                                        placeholder="e.g., 8-Wk 1-on-1 • Session 3 (12/17)"
+                                        class="w-full px-3 py-2 rounded-xl bg-white border border-ocean/30 focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none text-xs text-navy placeholder:text-ink/40 transition-all"
+                                    >
+                                </div>
+                            </div>
+                            <div class="mt-auto pt-3 border-t border-ocean/20 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-sm font-bold text-navy whitespace-nowrap">$40 – $80 / session</span>
+                                    <a
+                                        href="#pay-as-you-go"
+                                        onclick="return handlePaymentClick(event, 'Pay-As-You-Go (Single Session)', '#pay-as-you-go')"
+                                        class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-ocean hover:bg-navy text-sand text-xs font-semibold transition-colors whitespace-nowrap shadow-sm"
+                                    >
+                                        <span>Pay Session</span>
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                                <p class="text-[11px] text-ink/70 leading-snug">
+                                    Enter your Session # or Date on checkout for your receipt.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CARD 3: Upfront Payments (10% Discount & Intensive) -->
+                        <div class="group h-full p-5 sm:p-6 rounded-2xl bg-sand hover:bg-coral/5 border-2 border-coral/40 hover:border-coral transition-all flex flex-col justify-between gap-4 shadow-sm hover:shadow-md">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-coral">Save 10% • Full Package</span>
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-coral/15 border border-coral/30 text-[10px] font-semibold text-navy whitespace-nowrap">Affirm &amp; Klarna eligible</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-semibold text-navy mt-1.5">Upfront Payments</h3>
+                                <p class="text-xs text-ink/80 mt-1 leading-relaxed">
+                                    Choose your full program or 1-Day Intensive below. Includes the $70 admin &amp; materials fee.
+                                </p>
+
+                                <!-- Dynamic Upfront Option Dropdown -->
+                                <div class="mt-3.5">
+                                    <label for="upfrontOptionSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-ocean mb-1">
+                                        Select Upfront Option
+                                    </label>
+                                    <select
+                                        id="upfrontOptionSelect"
+                                        onchange="updateUpfrontPaymentCard()"
+                                        class="w-full px-3 py-2 rounded-xl bg-white border border-coral/40 focus:border-coral focus:ring-2 focus:ring-coral/20 outline-none text-xs font-medium text-navy transition-all cursor-pointer"
+                                    >
+                                        <option value="8-week-1on1">8-Week Standard (1-on-1) — Upfront (10% off)</option>
+                                        <option value="8-week-group">8-Week Virtual Group — Upfront (10% off)</option>
+                                        <option value="12-week-1on1">12-Week Extended — Upfront (10% off)</option>
+                                        <option value="1-day-intensive">1-Day Intensive — $795</option>
+                                    </select>
+                                    <p id="upfrontDurationNote" class="text-[11px] text-ink/70 mt-1.5 leading-snug">
+                                        Est. 50–60 min/session • Saves $64
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto pt-3 border-t border-driftwood/80 flex items-center justify-between gap-2">
+                                <div>
+                                    <span id="upfrontPriceDisplay" class="text-2xl font-bold text-navy">$646</span>
+                                    <span class="text-[11px] text-ink/60 block leading-none">total upfront</span>
+                                </div>
+                                <a
+                                    id="upfrontPayBtn"
+                                    href="#pay-8-week-1on1-upfront"
+                                    onclick="return handleUpfrontPayClick(event)"
+                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-coral hover:bg-coral-hover text-white text-xs font-semibold transition-colors whitespace-nowrap shadow-sm"
+                                >
+                                    <span id="upfrontPayBtnText">Pay $646</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-ink/75 text-center pt-2 border-t border-driftwood">
+                        Need an invoice link or have a billing question? Email
+                        <a href="mailto:billing@lighthousetherapist.net" class="font-semibold text-ocean hover:text-coral underline">billing@lighthousetherapist.net</a>
+                        or call/text
+                        <a href="tel:9182880038" class="font-semibold text-ocean hover:text-coral underline">(918) 288-0038</a>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Frequently Asked Questions (Anger Management / CAMS-I) -->
+            <div id="anger-faq" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="bg-white rounded-3xl border border-driftwood shadow-sm p-6 sm:p-8 lg:p-10 space-y-5">
+                    <div class="space-y-1.5 border-b border-driftwood pb-4">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-seafoam">Local &amp; Court-Compliance Info</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy">
+                            Frequently Asked Questions
+                        </h2>
+                        <p class="text-sm text-ink/75">
+                            Quick answers about our live virtual anger management classes in Oklahoma.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <details class="group bg-sand rounded-2xl border border-driftwood overflow-hidden">
+                            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 p-4 sm:p-5 font-semibold text-navy text-sm sm:text-base hover:bg-seafoam-light/60 transition-colors">
+                                <span>Are these anger management classes accepted by Oklahoma courts, probation, and DHS?</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-ocean flex-shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-ink/85 leading-relaxed border-t border-driftwood/70">
+                                Yes. Our classes follow the structured <strong>CAMS-I</strong> curriculum and are led live online by Malcolm J. White under Lighthouse Therapist LLC. With a signed Release of Information (ROI) on file, we provide enrollment letters, attendance/progress updates, and official Completion Certificates accepted by Oklahoma courts, probation officers, attorneys, and DHS caseworkers.
+                            </div>
+                        </details>
+
+                        <details class="group bg-sand rounded-2xl border border-driftwood overflow-hidden">
+                            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 p-4 sm:p-5 font-semibold text-navy text-sm sm:text-base hover:bg-seafoam-light/60 transition-colors">
+                                <span>Do I need a live Zoom class or can I take a self-paced course?</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-ocean flex-shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-ink/85 leading-relaxed border-t border-driftwood/70">
+                                These are <strong>live, interactive virtual classes</strong>—<strong>NOT</strong> a self-paced video course. Many Oklahoma judges, probation officers, and DHS caseworkers specifically reject automated, prerecorded quiz sites and require live facilitator-led attendance. Joining live ensures your participation is verified and meets compliance standards.
+                            </div>
+                        </details>
+
+                        <details class="group bg-sand rounded-2xl border border-driftwood overflow-hidden">
+                            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 p-4 sm:p-5 font-semibold text-navy text-sm sm:text-base hover:bg-seafoam-light/60 transition-colors">
+                                <span>Do you offer evening or Saturday virtual anger management classes?</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-ocean flex-shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-ink/85 leading-relaxed border-t border-driftwood/70">
+                                Yes. We offer <strong>Monday–Saturday evening and Saturday openings</strong> specifically so your anger management requirement does not interfere with work, school, or family schedules. All sessions are 100% virtual, so you can attend privately from anywhere in Oklahoma.
+                            </div>
+                        </details>
+
+                        <details class="group bg-sand rounded-2xl border border-driftwood overflow-hidden">
+                            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 p-4 sm:p-5 font-semibold text-navy text-sm sm:text-base hover:bg-seafoam-light/60 transition-colors">
+                                <span>How do I verify attendance or get my Certificate of Completion?</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-ocean flex-shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-sm text-ink/85 leading-relaxed border-t border-driftwood/70">
+                                Attendance is tracked directly by your facilitator during every live session. Before any records are shared with courts, DHS, attorneys, or probation, a <strong>signed Authorization for Release of Information (ROI)</strong> must be on file. Official <strong>Certificates of Completion</strong> are issued only after all required classes are completed and paid in full.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilitator Bio Section (Anger Management Tab) -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="bg-white rounded-3xl border border-driftwood shadow-sm p-6 sm:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 flex flex-col items-center text-center">
+                        <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-4 border-driftwood shadow-md bg-seafoam-light flex items-center justify-center mb-4 relative">
+                            <svg id="angerBioPlaceholderSvg" class="w-20 h-20 text-ocean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                            </svg>
+                            <img
+                                id="angerBioPhotoImg"
+                                src="[https://lh3.googleusercontent.com/d/1414n6MRW5-uFFlgFtjJxMPNK3a3l-yOy](https://lh3.googleusercontent.com/d/1414n6MRW5-uFFlgFtj"
+                                alt="Malcolm J. White"
+                                class="w-full h-full object-cover"
+                                onload="this.classList.remove('hidden'); document.getElementById('angerBioPlaceholderSvg').classList.add('hidden');"
+                                onerror="this.classList.add('hidden'); document.getElementById('angerBioPlaceholderSvg').classList.remove('hidden');"
+                            >
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-navy">Malcolm J. White</h3>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-ocean mt-1">
+                            CAMS-I Facilitator • Virtual Classes
+                        </p>
+                        <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral/15 text-navy text-xs font-semibold">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-coral"></i>
+                            <span>Mon–Sat Evenings &amp; Saturdays</span>
+                        </div>
+                        <a href="tel:9182880038" class="mt-2.5 text-sm font-semibold text-ocean hover:text-coral transition-colors inline-flex items-center gap-1.5">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                            <span>(918) 288-0038</span>
+                        </a>
+                    </div>
+                    <div class="md:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-seafoam-light text-ocean text-xs font-semibold">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5 text-coral"></i>
+                            <span>Facilitator Bio</span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy">
+                            Meet Your Anger Management Facilitator
+                        </h2>
+                        <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                            Navigating court-ordered, DHS-referred, or personal anger management requirements can feel overwhelming, especially when legal timelines and strict documentation are on the line. With <strong>5 years of experience as a Mental Health Care Coordinator</strong> and a background working in <strong>corrections</strong>, I understand firsthand how the legal system operates—and what courts, caseworkers, and probation officers expect to see.
+                        </p>
+                        <p class="text-sm sm:text-base text-ink/85 leading-relaxed">
+                            My goal is to provide a straightforward, practical, and non-judgmental virtual classroom where you can meet your requirements on time while learning real-world tools to manage stress, conflict, and emotional triggers. Because I am well-versed in legal compliance and documentation, you can count on clear communication, timely progress updates (with a signed Release of Information), and an official Certificate of Completion upon finishing all required sessions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dedicated Agency / Legal Contact Card: DHS Caseworkers, Probation Officers & Attorneys -->
+            <div id="caseworkers-section" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-24">
+                <div class="bg-navy text-sand rounded-3xl border border-ocean shadow-md p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocean/60 border border-sand/15 text-sand text-xs font-semibold">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-coral"></i>
+                            <span>Agency &amp; Legal Compliance Contact</span>
+                        </div>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-sand">
+                            For DHS Caseworkers, Probation Officers &amp; Attorneys
+                        </h2>
+                        <p class="text-sm sm:text-base text-sand/85 leading-relaxed">
+                            Enrollment confirmations, progress updates, and official Completion Certificates are provided promptly once a <strong>signed Release of Information (ROI)</strong> is on file.
+                        </p>
+                        <p class="text-xs sm:text-sm text-amber-200 flex items-start gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 flex-shrink-0 mt-0.5 text-coral"></i>
+                            <span><strong>Reminder:</strong> Please do not include sensitive personal details in your initial email until the signed ROI is verified.</span>
+                        </p>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <a
+                            href="mailto:updates@lighthousetherapist.net?subject=Status%20Request%20%2F%20ROI%20%E2%80%94%20%5BClient%20Name%5D&body=Hello%20Malcolm%2C%0A%0AI%20am%20reaching%20out%20regarding%20an%20anger%20management%20status%20request%20%2F%20ROI%20for%3A%0A%0AClient%20Name%3A%20%0AAgency%20%2F%20Role%3A%20%0ACase%20Number%20(if%20applicable)%3A%20%0A%0AThank%20you!"
+                            class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-coral hover:bg-coral-hover text-white font-semibold shadow-md hover:shadow-lg transition-all text-sm sm:text-base whitespace-nowrap"
+                        >
+                            <i data-lucide="mail" class="w-5 h-5 flex-shrink-0"></i>
+                            <span>Email updates@lighthousetherapist.net</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: THERAPY & COUNSELING (PSYCHOLOGY TODAY STYLE)            -->
+        <!-- =============================================================== -->
+        <section id="panel-therapy" class="tab-panel w-full">
+
+            <!-- Clean Responsive Container for Entire Therapy Profile -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+
+                <!-- 1. TOP PROFILE HEADER CARD -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-driftwood">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+
+                        <!-- Left: Profile Photo + Upload Button -->
+                        <div class="md:col-span-4 lg:col-span-3 flex flex-col items-center">
+                            <div class="relative w-48 sm:w-52 aspect-[4/3] rounded-3xl overflow-hidden border-4 border-driftwood shadow-md bg-gradient-to-br from-navy to-ocean flex items-center justify-center">
+                                <!-- Default Built-in Placeholder SVG -->
+                                <div id="profilePlaceholderSvg" class="flex flex-col items-center justify-center text-sand p-4 text-center">
+                                    <svg class="w-12 h-12 mb-1.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="8" r="4"/>
+                                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                        <!-- Left: Profile Photo -->
+                        <div class="md:col-span-4 lg:col-span-3 flex flex-col items-center">
+                            <div class="relative w-48 sm:w-52 aspect-[4/3] rounded-3xl overflow-hidden border-4 border-driftwood shadow-md bg-gradient-to-br from-navy to-ocean flex items-center justify-center">
+                                <!-- Default Built-in Placeholder SVG -->
+                                <div id="profilePlaceholderSvg" class="flex flex-col items-center justify-center text-sand p-4 text-center">
+                                    <svg class="w-12 h-12 mb-1.5 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="8" r="4"/>
+                                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                                    </svg>
+                                    <span class="font-serif text-sm font-semibold">Malcolm J. White</span>
+                                    <span class="text-[11px] opacity-80">Profile Photo Slot</span>
+                                </div>
+                                <!-- Live Hosting Hook: Replace [https://lh3.googleusercontent.com/d/1414n6MRW5-uFFlgFtjJxMPNK3a3l-yOy](https://lh3.googleusercontent.com/d/1414n6MRW5-uFFlgFtj with your direct hosted headshot URL -->
+                                <img
+                                    id="profilePhotoImg"
+                                    src="[https://lh3.googleusercontent.com/d/1414n6MRW5-uFFlgFtjJxMPNK3a3l-yOy](https://lh3.googleusercontent.com/d/1414n6MRW5-uFFlgFtj"
+                                    alt="Malcolm J. White"
+                                    class="w-full h-full object-cover"
+                                    onload="this.classList.remove('hidden'); document.getElementById('profilePlaceholderSvg').classList.add('hidden');"
+                                    onerror="this.classList.add('hidden'); document.getElementById('profilePlaceholderSvg').classList.remove('hidden');"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Right: Name, Badges, Affiliation & Primary Contact Actions -->
+                        <div class="md:col-span-8 lg:col-span-9 text-center md:text-left space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap justify-center md:justify-start items-center gap-2">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                                        <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        Verified by Psychology Today
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-seafoam-light border border-seafoam/25 text-navy text-xs font-semibold">
+                                        <i data-lucide="video" class="w-3.5 h-3.5 text-ocean"></i>
+                                        100% Virtual
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral/15 border border-coral/30 text-navy text-xs font-semibold">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-coral"></i>
+                                        Evening &amp; Saturday Openings
+                                    </span>
+                                </div>
+
+                                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-navy">
+                                    Malcolm J. White
+                                </h1>
+                                <p class="text-ocean font-semibold text-base sm:text-lg">
+                                    Licensed Professional Counselor Candidate, MS
+                                </p>
+                                <p class="text-xs sm:text-sm text-ink/75 font-medium flex flex-wrap justify-center md:justify-start items-center gap-1.5">
+                                    <i data-lucide="building-2" class="w-4 h-4 text-seafoam"></i>
+                                    <span>Therapy services provided through <strong class="text-navy">Improving Lives Counseling Services Inc.</strong></span>
+                                </p>
+                            </div>
+
+                            <!-- Prominent Call/Text & Email Buttons -->
+                            <div class="flex flex-col sm:flex-row flex-wrap justify-center md:justify-start gap-3 pt-1">
+                                <a
+                                    href="https://calendar.google.com/appointments/schedules/AcZssZ3KLbWOZCeHlxuyqq12aQDmsL9wJB1liRkA1KsaINHrPloXP3bKJKXg-wij9ciheIh5_cG5Wr5a"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-coral hover:bg-coral-hover text-white font-semibold shadow-sm transition-colors text-sm"
+                                >
+                                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                                    <span>Book a Consultation / Referral</span>
+                                </a>
+                                <a
+                                    href="tel:9182880038"
+                                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-driftwood/60 text-navy border border-driftwood font-semibold shadow-sm transition-colors text-sm"
+                                >
+                                    <i data-lucide="phone" class="w-4 h-4 text-coral"></i>
+                                    <span>Call / Text (918) 288-0038</span>
+                                </a>
+                                <a
+                                    href="mailto:malcolm@lighthousetherapist.net"
+                                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-ocean hover:bg-navy text-sand font-semibold shadow-sm transition-colors text-sm"
+                                >
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                    <span>Email Me</span>
+                                </a>
+                            </div>
+
+                            <!-- External Practice & Directory Links -->
+                            <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-2.5 pt-1">
+                                <a
+                                    href="https://improvinglivescounseling.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-white hover:bg-driftwood/60 text-navy border border-driftwood font-semibold shadow-sm transition-colors text-xs sm:text-sm"
+                                >
+                                    <i data-lucide="external-link" class="w-4 h-4 text-ocean"></i>
+                                    <span>Improving Lives Counseling Website</span>
+                                </a>
+                                <a
+                                    href="https://www.psychologytoday.com/profile/1845030"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-seafoam-light hover:bg-seafoam/25 text-navy border border-seafoam/30 font-semibold shadow-sm transition-colors text-xs sm:text-sm"
+                                >
+                                    <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>Psychology Today Profile</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 2. MAIN PROFILE BODY: 12-COLUMN RESPONSIVE GRID (8 + 4) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                    <!-- LEFT MAIN COLUMN (lg:col-span-8) -->
+                    <div class="lg:col-span-8 space-y-6">
+
+                        <!-- Card 1: About Me -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-driftwood shadow-sm">
+                            <h2 class="font-serif text-2xl font-semibold text-navy mb-4 flex items-center gap-2.5">
+                                <i data-lucide="book-open" class="w-5 h-5 text-seafoam"></i>
+                                <span>About Me</span>
+                            </h2>
+                            <div class="space-y-4 text-ink/85 text-sm sm:text-base leading-relaxed">
+                                <p>
+                                    My ideal clients are adults navigating trauma, heavy transitions, and chronic stress. When caught in a storm, you might feel lost or overwhelmed. Think of me as a lighthouse—you don't have to navigate rough waters alone or pretend to have it all together. Drawing from community mental health and corrections, I offer a warm, direct space. Together, we build a steady anchor so when life tests you, you can say, "Bring it on! I will still be here when you pass," and rediscover your inner strength.
+                                </p>
+                                <p>
+                                    I offer compassionate, trauma-informed telehealth therapy utilizing evidence-based modalities like CBT, DBT, and Motivational Interviewing. My specialties include trauma, PTSD, crisis support, suicidal ideation, and legal/system navigation. Therapy is an active, collaborative partnership focused on practical tools and building resilience.
+                                </p>
+                                <p>
+                                    When life feels overwhelming, you don't have to navigate the rough waters alone, and you don't have to pretend you have it all together. Reaching out takes real courage, but you are safe here to fall apart and rebuild. Let's talk about what you're facing and take the first step toward weathering the storm together.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Top Specialties & Expertise -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-driftwood shadow-sm space-y-6">
+                            <div>
+                                <h2 class="font-serif text-2xl font-semibold text-navy mb-3 flex items-center gap-2.5">
+                                    <i data-lucide="award" class="w-5 h-5 text-coral"></i>
+                                    <span>Top Specialties</span>
+                                </h2>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <span class="px-4 py-2 rounded-full bg-coral/15 text-navy text-sm font-semibold border border-coral/30">Veterans</span>
+                                    <span class="px-4 py-2 rounded-full bg-coral/15 text-navy text-sm font-semibold border border-coral/30">First Responders</span>
+                                    <span class="px-4 py-2 rounded-full bg-coral/15 text-navy text-sm font-semibold border border-coral/30">First responder and Veteran families</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-driftwood">
+                                <h3 class="font-serif text-xl font-semibold text-navy mb-3 flex items-center gap-2">
+                                    <i data-lucide="sparkles" class="w-5 h-5 text-seafoam"></i>
+                                    <span>Areas of Expertise</span>
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Addiction</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">ADHD</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Alcohol Use</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Anger Management</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Anxiety</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Body Image</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Borderline Personality (BPD)</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Coping Skills</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Depression</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Drug Abuse</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Grief</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Men's Issues</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Obesity</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Oppositional Defiance (ODD)</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Parenting</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Peer Relationships</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Personality Disorders</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Self-Harming</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Stress</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Suicidal Ideation</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Trauma and PTSD</span>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-seafoam/20">Weight Loss</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Treatment Approach & Modalities -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-driftwood shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                                <h2 class="font-serif text-2xl font-semibold text-navy flex items-center gap-2.5">
+                                    <i data-lucide="layers" class="w-5 h-5 text-seafoam"></i>
+                                    <span>Treatment Approach &amp; Modalities</span>
+                                </h2>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-medium text-ocean bg-seafoam-light px-3 py-1 rounded-full border border-seafoam/25 self-start sm:self-auto">
+                                    <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-coral"></i>
+                                    <span>Click any approach to learn what it means in plain language</span>
+                                </span>
+                            </div>
+
+                            <div id="modalityButtonsGrid" class="flex flex-wrap gap-2">
+                                <button type="button" data-modality="act" aria-pressed="false" onclick="toggleModality('act')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Acceptance and Commitment (ACT)</button>
+                                <button type="button" data-modality="cbt" aria-pressed="false" onclick="toggleModality('cbt')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Cognitive Behavioral (CBT)</button>
+                                <button type="button" data-modality="compassion" aria-pressed="false" onclick="toggleModality('compassion')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Compassion Focused</button>
+                                <button type="button" data-modality="culturally" aria-pressed="false" onclick="toggleModality('culturally')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Culturally Sensitive</button>
+                                <button type="button" data-modality="dbt" aria-pressed="false" onclick="toggleModality('dbt')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Dialectical Behavior (DBT)</button>
+                                <button type="button" data-modality="humanistic" aria-pressed="false" onclick="toggleModality('humanistic')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Humanistic</button>
+                                <button type="button" data-modality="interpersonal" aria-pressed="false" onclick="toggleModality('interpersonal')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Interpersonal</button>
+                                <button type="button" data-modality="intervention" aria-pressed="false" onclick="toggleModality('intervention')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Intervention</button>
+                                <button type="button" data-modality="mbct" aria-pressed="false" onclick="toggleModality('mbct')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Mindfulness-Based (MBCT)</button>
+                                <button type="button" data-modality="mi" aria-pressed="false" onclick="toggleModality('mi')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Motivational Interviewing</button>
+                                <button type="button" data-modality="person-centered" aria-pressed="false" onclick="toggleModality('person-centered')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Person-Centered</button>
+                                <button type="button" data-modality="positive" aria-pressed="false" onclick="toggleModality('positive')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Positive Psychology</button>
+                                <button type="button" data-modality="reality" aria-pressed="false" onclick="toggleModality('reality')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Reality Therapy</button>
+                                <button type="button" data-modality="sfbt" aria-pressed="false" onclick="toggleModality('sfbt')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Solution Focused Brief (SFBT)</button>
+                                <button type="button" data-modality="strength" aria-pressed="false" onclick="toggleModality('strength')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Strength-Based</button>
+                                <button type="button" data-modality="trauma" aria-pressed="false" onclick="toggleModality('trauma')" class="modality-chip px-3.5 py-1.5 rounded-full bg-sand hover:bg-seafoam-light text-navy text-xs sm:text-sm font-medium border border-driftwood hover:border-ocean/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-ocean/30">Trauma Focused</button>
+                            </div>
+
+                            <!-- Interactive Plain-Language Modality Excerpt Card -->
+                            <div id="modalityExcerptCard" class="hidden mt-5 rounded-2xl bg-seafoam-light/80 border border-seafoam/40 p-5 sm:p-6 shadow-sm relative transition-all duration-300" aria-live="polite">
+                                <button
+                                    type="button"
+                                    onclick="clearModality()"
+                                    class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-navy border border-driftwood flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-ocean/30"
+                                    aria-label="Close modality explanation"
+                                >
+                                    <i data-lucide="x" class="w-4 h-4"></i>
+                                </button>
+                                <div class="pr-8 space-y-2.5">
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-ocean">
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-coral"></i>
+                                        <span>In Plain Language</span>
+                                    </span>
+                                    <h3 id="modalityExcerptTitle" class="font-serif text-lg sm:text-xl font-semibold text-navy leading-snug"></h3>
+                                    <p id="modalityExcerptDesc" class="text-sm sm:text-[15px] text-ink/90 leading-relaxed"></p>
+                                    <div class="pt-2 border-t border-seafoam/25 flex flex-wrap items-baseline gap-2">
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-coral">Best for:</span>
+                                        <span id="modalityExcerptBestFor" class="text-xs sm:text-sm font-medium text-navy"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT SIDEBAR COLUMN (lg:col-span-4) -->
+                    <aside class="lg:col-span-4 space-y-6">
+
+                        <!-- Sidebar Card 1: Practice at a Glance (Deep Dark Slate/Teal-Navy Theme) -->
+                        <div class="bg-[#132f37] text-slate-100 rounded-3xl p-6 border border-slate-700/60 shadow-xl space-y-4">
+                            <h3 class="font-serif text-xl font-semibold text-white flex items-center gap-2">
+                                <i data-lucide="compass" class="w-5 h-5 text-coral"></i>
+                                <span>Practice at a Glance</span>
+                            </h3>
+
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-slate-900/45 rounded-2xl p-3.5 border border-slate-700/60">
+                                    <span class="text-[11px] uppercase tracking-wider text-coral font-semibold block">Clinical Entity</span>
+                                    <p class="font-semibold text-white mt-0.5">Improving Lives Counseling Services Inc.</p>
+                                    <p class="text-xs text-slate-300 mt-0.5">Malcolm White, MS • LPC-Candidate</p>
+                                </div>
+
+                                <div class="bg-slate-900/45 rounded-2xl p-3.5 border border-slate-700/60">
+                                    <span class="text-[11px] uppercase tracking-wider text-coral font-semibold block">Availability</span>
+                                    <p class="font-semibold text-white mt-0.5">100% Virtual • All of Oklahoma</p>
+                                    <p class="text-xs text-slate-300 mt-0.5">Evening &amp; Saturday openings available</p>
+                                </div>
+
+                                <div class="bg-slate-900/45 rounded-2xl p-3.5 border border-slate-700/60 space-y-1.5">
+                                    <span class="text-[11px] uppercase tracking-wider text-coral font-semibold block">Direct Contact</span>
+                                    <p class="text-xs text-slate-200">
+                                        <strong class="text-white">Cell:</strong>
+                                        <a href="tel:9182880038" class="text-amber-300 hover:text-coral font-medium transition-colors">(918) 288-0038</a>
+                                    </p>
+                                    <p class="text-xs text-slate-200">
+                                        <strong class="text-white">Office:</strong>
+                                        <a href="tel:9182687303" class="text-amber-300 hover:text-coral font-medium transition-colors">(918) 268-7303</a>
+                                    </p>
+                                    <p class="text-xs text-slate-200 break-anywhere">
+                                        <strong class="text-white">Email:</strong>
+                                        <a href="mailto:malcolm@lighthousetherapist.net" class="text-amber-300 hover:text-coral font-medium underline transition-colors">malcolm@lighthousetherapist.net</a>
+                                    </p>
+                                </div>
+
+                                <div class="bg-coral/20 rounded-2xl p-3.5 border border-coral/50 space-y-1">
+                                    <span class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold flex items-center gap-1.5">
+                                        <i data-lucide="phone-call" class="w-3.5 h-3.5 text-coral"></i>
+                                        Crisis Support (24/7)
+                                    </span>
+                                    <p class="text-xs text-white font-medium">
+                                        Call or text <strong class="text-amber-300">988</strong> or <strong class="text-amber-300">(800) 273-8255</strong>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- External Links & Booking CTA -->
+                            <div class="pt-2 space-y-2.5">
+                                <a
+                                    href="https://improvinglivescounseling.com/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-coral hover:bg-coral-hover text-white font-semibold text-xs sm:text-sm shadow-sm transition-colors"
+                                >
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    <span>Improving Lives Counseling Website</span>
+                                </a>
+                                <a
+                                    href="https://www.psychologytoday.com/profile/1845030"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 text-white border border-slate-600/70 font-semibold text-xs sm:text-sm transition-colors"
+                                >
+                                    <i data-lucide="badge-check" class="w-4 h-4 text-emerald-400"></i>
+                                    <span>Psychology Today Profile</span>
+                                </a>
+                                <a
+                                    href="https://calendar.google.com/appointments/schedules/AcZssZ3KLbWOZCeHlxuyqq12aQDmsL9wJB1liRkA1KsaINHrPloXP3bKJKXg-wij9ciheIh5_cG5Wr5a"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-ocean hover:bg-seafoam text-white font-semibold text-xs sm:text-sm border border-slate-600/50 transition-colors"
+                                >
+                                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                                    <span>Book a Consultation / Referral</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Card 2: Qualifications & Education -->
+                        <div class="bg-white rounded-3xl p-6 border border-driftwood shadow-sm space-y-4">
+                            <h3 class="font-serif text-xl font-semibold text-navy flex items-center gap-2">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-seafoam"></i>
+                                <span>Qualifications &amp; Education</span>
+                            </h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="bg-sand rounded-2xl p-3.5 border border-driftwood">
+                                    <span class="text-[11px] uppercase tracking-wider text-ocean font-semibold block">OK Prelicense</span>
+                                    <p class="font-semibold text-navy">#13664</p>
+                                    <p class="text-xs text-ink/75 mt-0.5">Supervised by James Garner (OK #10644)</p>
+                                </div>
+                                <div class="bg-sand rounded-2xl p-3.5 border border-driftwood">
+                                    <span class="text-[11px] uppercase tracking-wider text-ocean font-semibold block">Education</span>
+                                    <p class="font-semibold text-navy">Grand Canyon University</p>
+                                    <p class="text-xs text-ink/75 mt-0.5">MS, Clinical Mental Health Counseling (2026)</p>
+                                </div>
+                                <div class="bg-sand rounded-2xl p-3.5 border border-driftwood">
+                                    <span class="text-[11px] uppercase tracking-wider text-ocean font-semibold block">Honors &amp; Credentials</span>
+                                    <p class="font-semibold text-navy">Alpha Chi National Honors Society</p>
+                                    <p class="text-xs text-ink/75 mt-0.5">Membership #334802 / 2024</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </aside>
+
+                </div>
+
+                <!-- Virtual Counseling Across Oklahoma FAQ Card -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-driftwood shadow-sm space-y-4">
+                    <div class="space-y-1 border-b border-driftwood pb-4">
+                        <span class="text-xs font-semibold uppercase tracking-widest text-seafoam">Statewide Telehealth</span>
+                        <h2 class="font-serif text-2xl font-semibold text-navy flex items-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-coral"></i>
+                            <span>Virtual Counseling Across Oklahoma</span>
+                        </h2>
+                        <p class="text-sm text-ink/75">
+                            Accessible, compassionate <strong>virtual therapy</strong> and <strong>counseling in Oklahoma</strong>—from the comfort of home.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <details class="group bg-sand rounded-2xl border border-driftwood overflow-hidden">
+                            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 p-4 font-semibold text-navy text-sm sm:text-base hover:bg-seafoam-light/60 transition-colors">
+                                <span>Do you offer virtual therapy and counseling across Oklahoma?</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-ocean flex-shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-4 pb-4 pt-1 text-sm text-ink/85 leading-relaxed border-t border-driftwood/70">
+                                Yes. I provide secure 100% <strong>virtual therapy</strong> and <strong>counseling in Oklahoma</strong> for adults in Tulsa, Oklahoma City, Norman, Broken Arrow, Sapulpa, Pawnee, Cleveland, and rural communities statewide. All clinical therapy services are provided through <strong>Improving Lives Counseling Services Inc.</strong>
+                            </div>
+                        </details>
+
+                        <details class="group bg-sand rounded-2xl border border-driftwood overflow-hidden">
+                            <summary class="cursor-pointer list-none flex items-center justify-between gap-4 p-4 font-semibold text-navy text-sm sm:text-base hover:bg-seafoam-light/60 transition-colors">
+                                <span>How do I schedule a therapy appointment or check insurance?</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-ocean flex-shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                            </summary>
+                            <div class="px-4 pb-4 pt-1 text-sm text-ink/85 leading-relaxed border-t border-driftwood/70">
+                                You can request an appointment, verify accepted insurance plans, or read more about my clinical practice directly through the
+                                <a href="https://improvinglivescounseling.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-ocean hover:text-coral underline">Improving Lives Counseling Services Inc. website</a>
+                                or view my verified listing on my
+                                <a href="https://www.psychologytoday.com/profile/1845030" target="_blank" rel="noopener noreferrer" class="font-semibold text-ocean hover:text-coral underline">Psychology Today profile</a>.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER                                                              -->
+    <!-- =================================================================== -->
+    <footer class="bg-navy text-sand/90 border-t border-ocean mt-auto w-full">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center space-y-3">
+            <span class="font-serif text-xl font-semibold text-sand block">Lighthouse Therapist LLC</span>
+            <p class="text-sm text-sand/80">
+                Malcolm J. White • 100% Virtual / Telehealth Sessions Only •
+                <a href="tel:9182880038" class="font-semibold text-coral hover:underline">(918) 288-0038</a>
+            </p>
+            <p class="text-xs sm:text-sm text-sand/80 max-w-3xl mx-auto leading-relaxed">
+                <strong class="text-sand">Oklahoma Service Area:</strong> Serving Tulsa, Oklahoma City, Norman, Broken Arrow, Sapulpa, Pawnee, Cleveland, and all of Oklahoma via secure virtual sessions.
+            </p>
+            <p class="text-xs text-sand/65 max-w-2xl mx-auto leading-relaxed">
+                CAMS-I anger management courses under Lighthouse Therapist LLC are non-clinical educational programs. Clinical therapy services are provided separately through Improving Lives Counseling Services Inc.
+            </p>
+            <p class="text-xs text-sand/55 pt-2 border-t border-sand/15">
+                Lighthouse Therapist LLC &copy; 2026 • All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive 'Book a Class' Email Drafting Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/65 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="bg-sand rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-driftwood relative my-auto max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-driftwood hover:bg-seafoam-light text-navy flex items-center justify-center transition-colors" aria-label="Close modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-start gap-3.5 pr-10 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="mail-plus" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 id="modalTitle" class="font-serif text-2xl font-semibold text-navy leading-tight">
+                        Book a Class — Draft an Inquiry
+                    </h3>
+                    <p class="text-xs sm:text-sm text-ink/75 mt-1">
+                        Choose a session option below, enter your email address, and send or copy your ready-made inquiry.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 1: Select Session Option -->
+            <div class="mb-5">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-ocean mb-2.5">
+                    1. Select Your Session Option
+                </label>
+                <div id="sessionOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                        type="button"
+                        data-session-key="8-week-1on1"
+                        onclick="selectSessionOption('8-week-1on1')"
+                        class="session-option-card text-left p-3.5 rounded-2xl border-2 transition-all bg-white border-driftwood hover:border-ocean/50"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-sm text-navy">8-Week Standard (1-on-1)</span>
+                            <span class="text-xs font-bold text-coral whitespace-nowrap">$710 / $646</span>
+                        </div>
+                        <span class="text-[11px] text-ink/65 block mt-0.5">$70 admin + $80/session • 10% off upfront</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-session-key="8-week-group"
+                        onclick="selectSessionOption('8-week-group')"
+                        class="session-option-card text-left p-3.5 rounded-2xl border-2 transition-all bg-white border-driftwood hover:border-ocean/50"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-sm text-navy">8-Week Virtual Group</span>
+                            <span class="text-xs font-bold text-ocean whitespace-nowrap">$390 / $358</span>
+                        </div>
+                        <span class="text-[11px] text-ink/65 block mt-0.5">Waitlist • Min. 4 participants to begin</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-session-key="12-week-1on1"
+                        onclick="selectSessionOption('12-week-1on1')"
+                        class="session-option-card text-left p-3.5 rounded-2xl border-2 transition-all bg-white border-driftwood hover:border-ocean/50"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-sm text-navy">12-Week Extended (1-on-1)</span>
+                            <span class="text-xs font-bold text-ocean whitespace-nowrap">$850 / $772</span>
+                        </div>
+                        <span class="text-[11px] text-ink/65 block mt-0.5">$70 admin + $65/session • 10% off upfront</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        data-session-key="1-day-intensive"
+                        onclick="selectSessionOption('1-day-intensive')"
+                        class="session-option-card text-left p-3.5 rounded-2xl border-2 transition-all bg-white border-driftwood hover:border-ocean/50"
+                    >
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-sm text-navy">1-Day Intensive (8 Hours)</span>
+                            <span class="text-xs font-bold text-navy whitespace-nowrap">$795 total</span>
+                        </div>
+                        <span class="text-[11px] text-ink/65 block mt-0.5">Expedited rush fee • Paid upfront only</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Single Reply Email Input -->
+            <div class="mb-5">
+                <label for="inquirerEmailInput" class="block text-xs font-semibold uppercase tracking-wider text-ocean mb-1.5">
+                    2. Your Email Address <span class="text-coral">*</span>
+                </label>
+                <input
+                    id="inquirerEmailInput"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    oninput="updateDraftPreview()"
+                    class="w-full px-4 py-3 rounded-2xl bg-white border border-driftwood focus:border-ocean focus:ring-2 focus:ring-ocean/20 outline-none text-sm text-navy placeholder:text-ink/40 transition-all"
+                >
+                <p id="emailErrorMsg" class="hidden text-xs text-coral font-medium mt-1.5">
+                    Please enter your email address so Malcolm knows where to reply.
+                </p>
+            </div>
+
+            <!-- Step 3: Live Drafted Email Preview -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-ocean">
+                        3. Ready-to-Send Email Draft
+                    </span>
+                    <span class="text-[11px] text-ink/60">Auto-updates as you choose &amp; type</span>
+                </div>
+                <div class="bg-white rounded-2xl border border-driftwood overflow-hidden shadow-sm">
+                    <div class="px-4 py-2.5 bg-seafoam-light/70 border-b border-driftwood text-xs space-y-1">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="font-semibold text-navy">To:</span>
+                            <span id="draftToPreview" class="text-ocean font-medium break-anywhere">classes@lighthousetherapist.net</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="font-semibold text-navy">Subject:</span>
+                            <span id="draftSubjectPreview" class="text-navy"></span>
+                        </div>
+                    </div>
+                    <pre id="draftBodyPreview" class="px-4 py-3.5 text-xs sm:text-[13px] text-ink/90 font-sans whitespace-pre-wrap leading-relaxed max-h-52 overflow-y-auto"></pre>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                <button
+                    type="button"
+                    id="copyDraftBtn"
+                    onclick="copyEmailDraft()"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-driftwood/60 text-navy border border-driftwood font-semibold text-sm transition-colors"
+                >
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span id="copyDraftBtnText">Copy Draft Text</span>
+                </button>
+                <button
+                    type="button"
+                    onclick="openMailtoDraft()"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-coral hover:bg-coral-hover text-white font-semibold text-sm shadow-sm transition-colors"
+                >
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Open Email Draft</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Placeholder / Invoice Notice Modal -->
+    <div id="paymentNoticeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+        <div class="bg-sand rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-driftwood relative">
+            <button type="button" onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-driftwood hover:bg-seafoam-light text-navy flex items-center justify-center transition-colors" aria-label="Close payment notice">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div class="flex items-start gap-3 pr-8 mb-3">
+                <div class="w-10 h-10 rounded-2xl bg-ocean/10 text-ocean flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 id="paymentModalTitle" class="font-serif text-xl font-semibold text-navy leading-tight">
+                        Secure Invoice Payment
+                    </h3>
+                    <p id="paymentModalOption" class="text-xs font-semibold text-coral mt-0.5"></p>
+                </div>
+            </div>
+            <p class="text-sm text-ink/85 leading-relaxed mb-5">
+                Online payments for <strong>Lighthouse Therapist LLC</strong> are handled via secure Square, Stripe, or PayPal invoice. To request your direct payment link right away, email <strong>classes@lighthousetherapist.net</strong> or call/text <strong>(918) 288-0038</strong>.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-end">
+                <a
+                    id="paymentModalEmailLink"
+                    href="mailto:classes@lighthousetherapist.net?subject=Payment%20Link%20Request"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-coral hover:bg-coral-hover text-white font-semibold text-sm transition-colors"
+                >
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Email for Invoice</span>
+                </a>
+                <button
+                    type="button"
+                    onclick="closePaymentModal()"
+                    class="inline-flex items-center justify-center px-5 py-2.5 rounded-2xl bg-white hover:bg-driftwood/60 text-navy border border-driftwood font-semibold text-sm transition-colors"
+                >
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript: Tab Switching, Local Image Upload Preview & Interactive Email Draft Modal -->
+    <script>
+        lucide.createIcons();
+
+        // Destination email alias for Anger Management class inquiries.
+        const ANGER_MANAGEMENT_EMAIL = 'classes@lighthousetherapist.net';
+
+        // Tailored templates for each of the 4 virtual anger management options
+        const SESSION_TEMPLATES = {
+            '8-week-1on1': {
+                label: '8-Week Standard Course (1-on-1 Virtual)',
+                subject: 'Inquiry: 8-Week Standard Anger Management Course (1-on-1 Virtual)',
+                details: 'I am interested in the 8-Week Standard Course (1-on-1 Virtual, $70 admin fee + $80/session, or $646 total with the 10% upfront discount).'
+            },
+            '8-week-group': {
+                label: '8-Week Virtual Group (Waitlist)',
+                subject: 'Waitlist Inquiry: 8-Week Virtual Anger Management Group',
+                details: 'I would like to join the waitlist for the 8-Week Virtual Group ($70 admin fee + $40/session, or $358 total with the 10% upfront discount). I understand a minimum of 4 participants is required to begin and there is no guaranteed start date until enough people enroll.'
+            },
+            '12-week-1on1': {
+                label: '12-Week Extended Course (1-on-1 Virtual)',
+                subject: 'Inquiry: 12-Week Extended Anger Management Course (1-on-1 Virtual)',
+                details: 'I am interested in the 12-Week Extended Course (1-on-1 Virtual, $70 admin fee + $65/session, or $772 total with the 10% upfront discount).'
+            },
+            '1-day-intensive': {
+                label: '1-Day Intensive (8-Hour Workshop, 1-on-1)',
+                subject: 'Inquiry: 1-Day Intensive (8-Hour Workshop - $795 Expedited)',
+                details: 'I am interested in requesting the 1-Day Intensive 8-Hour Virtual Workshop ($795 total expedited/rush fee, paid upfront only with a non-refundable deposit and 72-hour reschedule notice).'
+            }
+        };
+
+        let selectedSessionKey = '8-week-1on1';
+
+        function switchTab(tabName) {
+            const angerPanel = document.getElementById('panel-anger-management');
+            const therapyPanel = document.getElementById('panel-therapy');
+            const angerBtn = document.getElementById('tab-btn-anger');
+            const therapyBtn = document.getElementById('tab-btn-therapy');
+
+            const activeClasses = ['bg-ocean', 'text-sand', 'shadow-sm'];
+            const inactiveClasses = ['text-navy', 'hover:bg-sand/70'];
+
+            if (tabName === 'anger-management') {
+                angerPanel.classList.add('active');
+                therapyPanel.classList.remove('active');
+                angerBtn.classList.add(...activeClasses);
+                angerBtn.classList.remove(...inactiveClasses);
+                angerBtn.setAttribute('aria-selected', 'true');
+                therapyBtn.classList.remove(...activeClasses);
+                therapyBtn.classList.add(...inactiveClasses);
+                therapyBtn.setAttribute('aria-selected', 'false');
+            } else {
+                therapyPanel.classList.add('active');
+                angerPanel.classList.remove('active');
+                therapyBtn.classList.add(...activeClasses);
+                therapyBtn.classList.remove(...inactiveClasses);
+                therapyBtn.setAttribute('aria-selected', 'true');
+                angerBtn.classList.remove(...activeClasses);
+                angerBtn.classList.add(...inactiveClasses);
+                angerBtn.setAttribute('aria-selected', 'false');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Instant local preview for image_c06f28.png and Proflie.jpeg inside the sandbox preview
+        function previewLocalImage(event, target) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                if (target === 'logo') {
+                    // Update hero banner logo
+                    const heroSvg = document.getElementById('heroLogoSvg');
+                    const heroImg = document.getElementById('heroLogoImg');
+                    heroImg.src = dataUrl;
+                    heroImg.classList.remove('hidden');
+                    heroSvg.classList.add('hidden');
+
+                    // Also update header emblem
+                    const headerSvg = document.getElementById('headerLogoSvg');
+                    const headerImg = document.getElementById('headerLogoPreview');
+                    headerImg.src = dataUrl;
+                    headerImg.classList.remove('hidden');
+                    headerSvg.classList.add('hidden');
+                } else if (target === 'profile') {
+                    // Sync Therapy tab profile photo
+                    const placeholder = document.getElementById('profilePlaceholderSvg');
+                    const profileImg = document.getElementById('profilePhotoImg');
+                    profileImg.src = dataUrl;
+                    profileImg.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+
+                    // Also sync Anger Management Facilitator Bio photo
+                    const angerPlaceholder = document.getElementById('angerBioPlaceholderSvg');
+                    const angerBioImg = document.getElementById('angerBioPhotoImg');
+                    if (angerBioImg && angerPlaceholder) {
+                        angerBioImg.src = dataUrl;
+                        angerBioImg.classList.remove('hidden');
+                        angerPlaceholder.classList.add('hidden');
+                    }
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Map incoming button titles to one of the 4 selectable session keys
+        function mapTitleToSessionKey(title) {
+            if (!title) return '8-week-1on1';
+            const lower = title.toLowerCase();
+            if (lower.includes('group')) return '8-week-group';
+            if (lower.includes('12-week') || lower.includes('12 week')) return '12-week-1on1';
+            if (lower.includes('1-day') || lower.includes('intensive') || lower.includes('8-hour')) return '1-day-intensive';
+            return '8-week-1on1';
+        }
+
+        function selectSessionOption(key) {
+            selectedSessionKey = SESSION_TEMPLATES[key] ? key : '8-week-1on1';
+            const cards = document.querySelectorAll('.session-option-card');
+            cards.forEach((card) => {
+                if (card.dataset.sessionKey === selectedSessionKey) {
+                    card.classList.add('border-coral', 'bg-coral/5', 'shadow-sm');
+                    card.classList.remove('border-driftwood', 'bg-white');
+                } else {
+                    card.classList.remove('border-coral', 'bg-coral/5', 'shadow-sm');
+                    card.classList.add('border-driftwood', 'bg-white');
+                }
+            });
+            updateDraftPreview();
+        }
+
+        function buildDraftContent() {
+            const tpl = SESSION_TEMPLATES[selectedSessionKey] || SESSION_TEMPLATES['8-week-1on1'];
+            const emailInput = document.getElementById('inquirerEmailInput');
+            const userEmail = emailInput ? emailInput.value.trim() : '';
+            const replyLine = userEmail || '[Your Email Address]';
+
+            const body =
+`Hello Malcolm,
+
+${tpl.details}
+
+I am reaching out to ask about your upcoming Monday–Saturday evening or Saturday virtual availability in Oklahoma, as well as the next steps to complete intake, the $70 admin & materials fee, and the signed Release of Information (ROI) if needed.
+
+Please reply to me at: ${replyLine}
+
+Thank you!`;
+
+            return {
+                to: ANGER_MANAGEMENT_EMAIL,
+                subject: tpl.subject,
+                body: body,
+                userEmail: userEmail
+            };
+        }
+
+        function updateDraftPreview() {
+            const draft = buildDraftContent();
+            document.getElementById('draftToPreview').textContent = draft.to;
+            document.getElementById('draftSubjectPreview').textContent = draft.subject;
+            document.getElementById('draftBodyPreview').textContent = draft.body;
+
+            if (draft.userEmail) {
+                document.getElementById('emailErrorMsg').classList.add('hidden');
+            }
+        }
+
+        function openBookingModal(title) {
+            const key = mapTitleToSessionKey(title);
+            selectSessionOption(key);
+            document.getElementById('emailErrorMsg').classList.add('hidden');
+            document.getElementById('copyDraftBtnText').textContent = 'Copy Draft Text';
+            document.getElementById('bookingModal').classList.add('show');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('show');
+        }
+
+        function openMailtoDraft() {
+            const draft = buildDraftContent();
+            if (!draft.userEmail) {
+                document.getElementById('emailErrorMsg').classList.remove('hidden');
+                document.getElementById('inquirerEmailInput').focus();
+                return;
+            }
+            const mailtoUrl = `mailto:${encodeURIComponent(draft.to)}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        function copyEmailDraft() {
+            const draft = buildDraftContent();
+            if (!draft.userEmail) {
+                document.getElementById('emailErrorMsg').classList.remove('hidden');
+                document.getElementById('inquirerEmailInput').focus();
+                return;
+            }
+
+            const fullText = `To: ${draft.to}\nSubject: ${draft.subject}\n\n${draft.body}`;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = fullText;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copyDraftBtnText');
+                btnText.textContent = 'Copied!';
+                setTimeout(() => {
+                    btnText.textContent = 'Copy Draft Text';
+                }, 2200);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) closeBookingModal();
+        });
+
+        function handlePaymentClick(event, optionLabel, href) {
+            // If href is still a placeholder hash link, show the friendly invoice modal
+            if (!href || href.startsWith('#')) {
+                event.preventDefault();
+                let displayLabel = optionLabel;
+                let sessionDetailLine = '';
+
+                if (optionLabel === 'Pay-As-You-Go (Single Session)') {
+                    const paygInput = document.getElementById('paygSessionInput');
+                    const sessionValue = paygInput ? paygInput.value.trim() : '';
+                    if (sessionValue) {
+                        displayLabel = optionLabel + ' — ' + sessionValue;
+                        sessionDetailLine = '\nSession # or Date: ' + sessionValue;
+                    }
+                }
+
+                document.getElementById('paymentModalOption').textContent = displayLabel;
+                const emailLink = document.getElementById('paymentModalEmailLink');
+                const subject = encodeURIComponent('Payment Link Request: ' + displayLabel);
+                const body = encodeURIComponent('Hello Malcolm,\n\nPlease send me a secure payment link for: ' + optionLabel + '.' + sessionDetailLine + '\n\nThank you!');
+                emailLink.href = 'mailto:classes@lighthousetherapist.net?subject=' + subject + '&body=' + body;
+                const modal = document.getElementById('paymentNoticeModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                return false;
+            }
+            return true;
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentNoticeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('paymentNoticeModal').addEventListener('click', function(e) {
+            if (e.target === this) closePaymentModal();
+        });
+
+        // Dynamic Upfront Payments dropdown configuration
+        // TODO: Replace each placeholder href with your live Stripe Payment Link URL
+        const UPFRONT_PAYMENT_OPTIONS = {
+            '8-week-1on1': {
+                label: '8-Week Standard (1-on-1) — Upfront (10% off)',
+                price: '$646',
+                note: 'Est. 50–60 min/session • Saves $64',
+                href: '#pay-8-week-1on1-upfront'
+            },
+            '8-week-group': {
+                label: '8-Week Virtual Group — Upfront (10% off)',
+                price: '$358',
+                note: 'Est. 60–90 min/session • Saves $32 • Min. 4 to start',
+                href: '#pay-8-week-group-upfront'
+            },
+            '12-week-1on1': {
+                label: '12-Week Extended (1-on-1) — Upfront (10% off)',
+                price: '$772',
+                note: 'Est. 50–60 min/session • Saves $78',
+                href: '#pay-12-week-1on1-upfront'
+            },
+            '1-day-intensive': {
+                label: '1-Day Intensive (8 Hours) — Expedited',
+                price: '$795',
+                note: 'Full-day 8-hour workshop • Rush fee included',
+                href: '#pay-1-day-intensive'
+            }
+        };
+
+        function updateUpfrontPaymentCard() {
+            const select = document.getElementById('upfrontOptionSelect');
+            if (!select) return;
+            const cfg = UPFRONT_PAYMENT_OPTIONS[select.value] || UPFRONT_PAYMENT_OPTIONS['8-week-1on1'];
+            document.getElementById('upfrontPriceDisplay').textContent = cfg.price;
+            document.getElementById('upfrontDurationNote').textContent = cfg.note;
+            document.getElementById('upfrontPayBtnText').textContent = 'Pay ' + cfg.price;
+            document.getElementById('upfrontPayBtn').setAttribute('href', cfg.href);
+        }
+
+        function handleUpfrontPayClick(event) {
+            const select = document.getElementById('upfrontOptionSelect');
+            const cfg = (select && UPFRONT_PAYMENT_OPTIONS[select.value]) || UPFRONT_PAYMENT_OPTIONS['8-week-1on1'];
+            return handlePaymentClick(event, cfg.label + ' (' + cfg.price + ')', cfg.href);
+        }
+
+        // Plain-language excerpts for Treatment Approach & Modalities
+        const MODALITY_INFO = {
+            'act': {
+                name: 'Acceptance and Commitment Therapy (ACT)',
+                desc: 'Instead of fighting every hard thought or waiting to feel 100% ready, ACT helps you accept what is out of your hands and take small steps toward the life and values that actually matter to you.',
+                bestFor: 'Anxiety, chronic stress, feeling stuck, life transitions, and overthinking.'
+            },
+            'cbt': {
+                name: 'Cognitive Behavioral Therapy (CBT)',
+                desc: 'A practical, hands-on approach that helps you spot the negative thought loops dragging you down and trade them for realistic, steadier thinking—and healthier habits.',
+                bestFor: 'Anxiety, depression, anger, worry spirals, and everyday stress.'
+            },
+            'compassion': {
+                name: 'Compassion Focused Therapy',
+                desc: 'Designed for anyone who is their own harshest critic. It helps quiet the shame and guilt inside your head so you can treat yourself like someone worth supporting.',
+                bestFor: 'Shame, guilt, self-criticism, trauma recovery, and low self-worth.'
+            },
+            'culturally': {
+                name: 'Culturally Sensitive Therapy',
+                desc: 'Honors your background, family values, identity, and lived experiences without forcing you into a one-size-fits-all mold. Your story shapes how we work together.',
+                bestFor: 'Feeling genuinely understood, navigating cultural or family expectations, and identity stress.'
+            },
+            'dbt': {
+                name: 'Dialectical Behavior Therapy (DBT)',
+                desc: 'A modality designed to help you find the balance between what you can control and what you can\'t—finding peace in the fire of the world.',
+                bestFor: 'Suicidal thoughts, depression, PTSD, intense emotions, and relationship stress.'
+            },
+            'humanistic': {
+                name: 'Humanistic Therapy',
+                desc: 'Focuses on you as a whole person—not a diagnosis or a checklist. It creates a warm, respectful space where your choices, dignity, and personal growth lead the way.',
+                bestFor: 'Personal growth, self-discovery, grief, and finding purpose.'
+            },
+            'interpersonal': {
+                name: 'Interpersonal Therapy',
+                desc: 'Looks at how your relationships and communication patterns affect your mood, giving you clear tools to set boundaries, handle conflict, and build healthier connections.',
+                bestFor: 'Relationship stress, family conflict, grief, and feeling isolated.'
+            },
+            'intervention': {
+                name: 'Intervention',
+                desc: 'Direct, steady support during high-stakes moments when something needs to change right now. We cut through the noise and build an immediate, doable game plan.',
+                bestFor: 'Acute crisis, substance use turning points, and urgent stabilization.'
+            },
+            'mbct': {
+                name: 'Mindfulness-Based Cognitive Therapy (MBCT)',
+                desc: 'Pairs simple grounding skills with practical thought tools so you can stay anchored in the present moment instead of getting pulled into past regrets or future "what-ifs."',
+                bestFor: 'Burnout, recurring depression, panic, anxiety, and racing thoughts.'
+            },
+            'mi': {
+                name: 'Motivational Interviewing',
+                desc: 'A zero-lecture, no-guilt conversation that helps you figure out what you actually want to change and why—at your own pace, without someone telling you what to do.',
+                bestFor: 'Feeling unsure about change, substance use, anger habits, and building momentum.'
+            },
+            'person-centered': {
+                name: 'Person-Centered Therapy',
+                desc: 'You set the pace and the direction. My role is to listen without judgment, reflect back what matters, and help you trust your own instincts again.',
+                bestFor: 'Opening up for the first time, building confidence, and working through life changes.'
+            },
+            'positive': {
+                name: 'Positive Psychology',
+                desc: 'Rather than only focusing on what went wrong, we also look at what is already working in your life—your resilience, values, and small wins—to build lasting strength.',
+                bestFor: 'Rebuilding optimism, burnout recovery, self-esteem, and life satisfaction.'
+            },
+            'reality': {
+                name: 'Reality Therapy',
+                desc: 'Straightforward and present-focused: looks at what you are doing right now, whether it is actually getting you where you want to go, and what realistic choices you can make next.',
+                bestFor: 'Accountability, legal/system stress, anger, and making practical life changes.'
+            },
+            'sfbt': {
+                name: 'Solution Focused Brief Therapy (SFBT)',
+                desc: 'Less time digging endlessly into old problems and more time focusing on what a better tomorrow looks like—and the concrete steps that get you there.',
+                bestFor: 'Specific goals, short-term problem solving, and getting unstuck quickly.'
+            },
+            'strength': {
+                name: 'Strength-Based Therapy',
+                desc: 'Starts from the belief that you have already survived tough storms. We identify the grit, skills, and resilience you already have and put them to work for what comes next.',
+                bestFor: 'Veterans, first responders, trauma recovery, and rebuilding confidence.'
+            },
+            'trauma': {
+                name: 'Trauma Focused Therapy',
+                desc: 'A safe, paced approach that helps you process heavy memories and calm a nervous system that has been stuck on high alert—without rushing you or throwing you in the deep end.',
+                bestFor: 'PTSD, past trauma, nightmares, hypervigilance, and feeling constantly on edge.'
+            }
+        };
+
+        let activeModalityKey = null;
+
+        function toggleModality(key) {
+            if (activeModalityKey === key) {
+                clearModality();
+                return;
+            }
+            const info = MODALITY_INFO[key];
+            if (!info) return;
+
+            activeModalityKey = key;
+
+            document.querySelectorAll('.modality-chip').forEach((btn) => {
+                const isSelected = btn.dataset.modality === key;
+                btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+                if (isSelected) {
+                    btn.classList.add('bg-ocean', 'text-sand', 'border-ocean', 'shadow-sm');
+                    btn.classList.remove('bg-sand', 'text-navy', 'border-driftwood');
+                } else {
+                    btn.classList.remove('bg-ocean', 'text-sand', 'border-ocean', 'shadow-sm');
+                    btn.classList.add('bg-sand', 'text-navy', 'border-driftwood');
+                }
+            });
+
+            document.getElementById('modalityExcerptTitle').textContent = info.name;
+            document.getElementById('modalityExcerptDesc').textContent = info.desc;
+            document.getElementById('modalityExcerptBestFor').textContent = info.bestFor;
+
+            const card = document.getElementById('modalityExcerptCard');
+            card.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function clearModality() {
+            activeModalityKey = null;
+            document.querySelectorAll('.modality-chip').forEach((btn) => {
+                btn.setAttribute('aria-pressed', 'false');
+                btn.classList.remove('bg-ocean', 'text-sand', 'border-ocean', 'shadow-sm');
+                btn.classList.add('bg-sand', 'text-navy', 'border-driftwood');
+            });
+            const card = document.getElementById('modalityExcerptCard');
+            if (card) card.classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
